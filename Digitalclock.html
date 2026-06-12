@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Clock</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    overflow:hidden;
+}
+
+body::before,
+body::after{
+    content:'';
+    position:absolute;
+    width:300px;
+    height:300px;
+    border-radius:50%;
+    filter:blur(100px);
+    animation:float 8s ease-in-out infinite;
+}
+
+body::before{
+    background:#00e5ff;
+    top:-100px;
+    left:-100px;
+}
+
+body::after{
+    background:#8a2be2;
+    bottom:-100px;
+    right:-100px;
+}
+
+@keyframes float{
+    50%{
+        transform:translateY(-30px) scale(1.1);
+    }
+}
+
+.clock-container{
+    position:relative;
+    padding:40px 60px;
+    border-radius:30px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,0.15);
+    box-shadow:0 0 40px rgba(0,229,255,.2);
+    text-align:center;
+    color:white;
+}
+
+.time{
+    font-size:5rem;
+    font-weight:700;
+    letter-spacing:4px;
+    text-shadow:0 0 20px rgba(0,229,255,.8);
+}
+
+.date{
+    margin-top:15px;
+    font-size:1.2rem;
+    opacity:.8;
+    letter-spacing:1px;
+}
+
+.label{
+    margin-bottom:15px;
+    font-size:1rem;
+    text-transform:uppercase;
+    letter-spacing:3px;
+    color:#00e5ff;
+}
+
+@media(max-width:600px){
+    .time{
+        font-size:3rem;
+    }
+
+    .clock-container{
+        padding:30px;
+        width:90%;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div class="clock-container">
+    <div class="label">Digital Clock</div>
+    <div class="time" id="clock">00:00:00</div>
+    <div class="date" id="date"></div>
+</div>
+
+<script>
+function updateClock(){
+
+    const now = new Date();
+
+    const hours = String(now.getHours()).padStart(2,'0');
+    const minutes = String(now.getMinutes()).padStart(2,'0');
+    const seconds = String(now.getSeconds()).padStart(2,'0');
+
+    document.getElementById('clock').innerHTML =
+        `${hours}:${minutes}:${seconds}`;
+
+    const options = {
+        weekday:'long',
+        year:'numeric',
+        month:'long',
+        day:'numeric'
+    };
+
+    document.getElementById('date').innerHTML =
+        now.toLocaleDateString('en-US', options);
+}
+
+setInterval(updateClock,1000);
+updateClock();
+</script>
+
+</body>
+</html>
